@@ -1,0 +1,16 @@
+{
+  "name": "パックアンドゴー お出かけ持ち物リスト",
+  "short_name": "パックアンドゴー",
+  "description": "同行者・子どもの年齢・行き先・滞在時間から、最適な持ち物リストと動線メモを自動生成するお出かけ準備アプリ",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
