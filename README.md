@@ -30,7 +30,7 @@
 
 ## 🚀 セットアップ（ローカル開発）
 
-前提: Node.js 20 以上・npm
+前提: Node.js 24 以上・npm（CI・デプロイと同じバージョン）
 
 ```bash
 npm install      # 依存関係の導入
