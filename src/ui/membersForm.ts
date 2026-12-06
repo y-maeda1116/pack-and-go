@@ -181,7 +181,7 @@ function birthFields(): HTMLElement {
 function formSection(): HTMLElement {
   const nameInput = h('input', {
     className: 'w-full rounded-xl border border-slate-200 px-3 py-2 text-base',
-    attrs: { type: 'text', placeholder: '名前（例: パパ・はるく）', maxlength: '20' },
+    attrs: { type: 'text', placeholder: '名前（例: パパ・長男）', maxlength: '20' },
   });
   nameInput.value = draft.name;
   nameInput.addEventListener('input', () => {

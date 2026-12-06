@@ -30,7 +30,7 @@ const adult: Member = { id: 'a1', type: 'adult', name: 'パパ' };
 const child: Member = {
   id: 'c1',
   type: 'child',
-  name: 'はるく',
+  name: '長男',
   birthDate: '2024-03-15',
   usesStroller: true,
   usesDiapers: false,
