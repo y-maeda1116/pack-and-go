@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "description": "同行者・子どもの年齢・行き先・滞在時間から持ち物リストと動線メモを動的生成するスマホ向けSPA",
   "scripts": {
     "dev": "vite",
