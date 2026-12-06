@@ -43,7 +43,7 @@
   "members": [
     { "id": "a1", "type": "adult", "name": "パパ" },
     {
-      "id": "c1", "type": "child", "name": "はるく",
+      "id": "c1", "type": "child", "name": "長男",
       "birthDate": "2024-02-15",
       "usesStroller": true, "usesDiapers": true
     }

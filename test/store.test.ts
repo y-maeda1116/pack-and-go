@@ -13,7 +13,7 @@ class MemoryStorage {
 }
 
 const adult: Member = { id: 'a1', type: 'adult', name: 'パパ' };
-const child: Member = { id: 'c1', type: 'child', name: 'はるく', birthDate: '2024-03-15' };
+const child: Member = { id: 'c1', type: 'child', name: '長男', birthDate: '2024-03-15' };
 const input: GenerationInput = {
   selectedMemberIds: ['a1'],
   destination: 'park',
