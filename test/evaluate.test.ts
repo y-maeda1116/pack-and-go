@@ -202,4 +202,22 @@ describe('buildSharingPlan', () => {
     expect(plan).not.toBeNull();
     expect(plan?.roles).toHaveLength(2);
   });
+
+  it('持ち物が多くても、どの持ち物もどちらかのバッグにちょうど 1 回入る', () => {
+    // 0 歳と 3〜5 歳・海・6 時間・夜間に帰宅: 重い系と軽い系で 18 種類（以前は 6 種類が分担案から漏れていた）
+    const c = ctx([adult('a1'), adult('a2'), infant(), preschool()], {
+      destination: 'seaside',
+      hours: 6,
+      flags: ['night'],
+    });
+    const items = generateItems(ITEM_RULES, c);
+    const plan = buildSharingPlan(c, items);
+    const labels = [...new Set(items.map((it) => it.ruleId))].map(
+      (id) => items.find((it) => it.ruleId === id)?.label,
+    );
+    expect(labels.length).toBeGreaterThan(12);
+    const assigned = plan?.roles.flatMap((r) => r.items) ?? [];
+    expect([...assigned].sort()).toEqual([...labels].sort());
+    expect(plan?.roles[0]?.items.length).toBeLessThanOrEqual(6);
+  });
 });
