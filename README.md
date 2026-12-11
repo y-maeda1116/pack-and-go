@@ -129,7 +129,7 @@ test/
 qty: { expr: 'ceil(hours / 2) + 2', note: '{n}枚' }  // {n} に計算結果が入る
 ```
 
-> `expr` で使える要素: 数値、`hours`、`+ - * /`、`()`、`ceil` / `floor`。`eval` や `Function` は使わず自前のパーサで評価します（安全）。
+> `expr` で使える要素: 数値、`hours`、`+ - * /`、`()`、`ceil` / `floor`、`min` / `max`（2 引数）。`eval` や `Function` は使わず自前のパーサで評価します（安全）。
 
 ### 動線メモを追加する（`src/data/routeNotes.ts`）
 

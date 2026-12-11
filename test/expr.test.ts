@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ITEM_RULES } from '../src/data/itemRules';
 import { evaluateExpr, formatQty } from '../src/logic/expr';
 
 describe('evaluateExpr', () => {
@@ -33,6 +34,25 @@ describe('evaluateExpr', () => {
   it('着替え実式: max なし floor(hours/4)', () => {
     expect(evaluateExpr('floor(hours / 4)', 8)).toBe(2);
     expect(evaluateExpr('floor(hours / 4)', 3)).toBe(0);
+  });
+
+  it('min / max（2 引数）', () => {
+    expect(evaluateExpr('max(1, floor(hours / 4))', 3)).toBe(1);
+    expect(evaluateExpr('max(1, floor(hours / 4))', 8)).toBe(2);
+    expect(evaluateExpr('min(hours, 3) * 2', 5)).toBe(6);
+    expect(() => evaluateExpr('max(1)', 0)).toThrow();
+    expect(() => evaluateExpr('max 1, 2', 0)).toThrow();
+    expect(() => evaluateExpr('1, 2', 0)).toThrow();
+  });
+
+  it('持ち物ルールの式は、選べる時間（1〜12）でどれも評価でき、1 以上の整数になる', () => {
+    for (const rule of ITEM_RULES) {
+      if (!rule.qty) continue;
+      for (let hours = 1; hours <= 12; hours++) {
+        const n = evaluateExpr(rule.qty.expr, hours);
+        expect(Number.isInteger(n) && n >= 1, `${rule.id} hours=${hours} -> ${n}`).toBe(true);
+      }
+    }
   });
 
   it('単項マイナス', () => {

@@ -75,7 +75,7 @@
 
 `scope`: `per-child`（子ども各々）/ `per-adult`（大人各々）/ `shared`（家族で1）。
 
-`qty.expr`: 安全なサブセット式（数値・`hours`・`+ - * / ()`・`ceil` `floor` のみ）。`eval` / `Function` は使わず、自前のトークナイザで評価する。`note` の `{n}` は計算結果に置換。
+`qty.expr`: 安全なサブセット式（数値・`hours`・`+ - * / ()`・`ceil` `floor` `min` `max` のみ。`min` / `max` は 2 引数）。`eval` / `Function` は使わず、自前のトークナイザで評価する。`note` の `{n}` は計算結果に置換。
 
 ### 4.3 動線メモ（ピン留めルール）
 ```jsonc
