@@ -20,6 +20,7 @@ const MAX_PER_ROLE = 6;
 /**
  * multi-adult のとき、アイテムを重い系（baby/food/common）と軽い系（destination/mode）に分け、
  * メインバッグ（リュック）とサブバッグに振り分ける案を生成。
+ * 生成された持ち物（ルールごとに 1 つ）は、どれも必ずどちらかのバッグに入る。
  */
 export function buildSharingPlan(
   ctx: EvalContext,
@@ -41,8 +42,10 @@ export function buildSharingPlan(
     }
   }
 
+  // メインは重い系を MAX_PER_ROLE まで。サブには軽い系と重い系の残りを全部入れる
+  // （以前はサブも MAX_PER_ROLE で切っていて、どちらのバッグにも載らない持ち物が出ていた）
   const primaryItems = heavy.slice(0, MAX_PER_ROLE);
-  const secondaryItems = [...light, ...heavy.slice(MAX_PER_ROLE)].slice(0, MAX_PER_ROLE);
+  const secondaryItems = [...light, ...heavy.slice(MAX_PER_ROLE)];
 
   return {
     mode: 'multi-adult',
