@@ -98,7 +98,7 @@ function hoursSection(): HTMLElement {
     valueLabel.textContent = `${draft.hours} 時間`;
   });
   return card([
-    sectionTitle('③ 滑在時間'),
+    sectionTitle('③ 滞在時間'),
     h('div', { className: 'flex items-center justify-between' }, [
       h('span', { className: 'text-xs text-slate-500', text: '1時間' }),
       valueLabel,
