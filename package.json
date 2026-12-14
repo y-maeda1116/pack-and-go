@@ -13,11 +13,14 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
+    "http-server": "^14.1.1",
     "tailwindcss": "^4.3.5",
     "typescript": "7.1.1-rc",
     "vite": "^8.4.2",

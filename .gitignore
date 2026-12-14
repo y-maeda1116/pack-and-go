@@ -9,3 +9,5 @@ coverage
 # ローカルツール設定（コミットしない）
 .claude/
 .serena/
+test-results/
+playwright-report/
