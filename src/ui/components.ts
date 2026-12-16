@@ -45,7 +45,7 @@ export function button(
   const base =
     'rounded-xl px-4 py-3 font-semibold text-base transition active:scale-[.99] disabled:opacity-40 w-full';
   const styles: Readonly<Record<ButtonVariant, string>> = Object.freeze({
-    primary: 'bg-teal-600 text-white shadow-sm',
+    primary: 'bg-teal-700 text-white shadow-sm',
     secondary: 'bg-white text-teal-700 border border-teal-200',
     ghost: 'bg-transparent text-slate-500',
     danger: 'bg-rose-50 text-rose-600 border border-rose-200',
