@@ -35,7 +35,7 @@ function memberChip(memberId: string, name: string, type: MemberType): HTMLButto
   const btn = h('button', {
     className: `rounded-full px-3 py-2 text-sm font-medium transition border ${
       selected
-        ? 'bg-teal-600 text-white border-teal-600'
+        ? 'bg-teal-700 text-white border-teal-700'
         : 'bg-white text-slate-600 border-slate-200'
     }`,
     text: `${emoji} ${name}`,
@@ -73,7 +73,7 @@ function destinationSection(): HTMLElement {
     const selected = draft.destination === d.id;
     return h('button', {
       className: `flex-1 rounded-xl px-2 py-3 text-center text-sm font-medium transition border ${
-        selected ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-slate-600 border-slate-200'
+        selected ? 'bg-teal-700 text-white border-teal-700' : 'bg-white text-slate-600 border-slate-200'
       }`,
       onClick: () => {
         draft = { ...draft, destination: d.id };
@@ -91,7 +91,7 @@ function hoursSection(): HTMLElement {
   });
   const range = h('input', {
     className: 'w-full accent-teal-600',
-    attrs: { type: 'range', min: '1', max: '12', step: '1', value: String(draft.hours) },
+    attrs: { type: 'range', 'aria-label': '滞在時間（時間）', min: '1', max: '12', step: '1', value: String(draft.hours) },
   });
   range.addEventListener('input', () => {
     draft = { ...draft, hours: Number(range.value) };
@@ -113,7 +113,7 @@ function flagsSection(): HTMLElement {
     const on = draft.flags.has(f.id);
     return h('button', {
       className: `flex-1 rounded-xl px-2 py-3 text-center text-xs font-medium transition border ${
-        on ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-slate-600 border-slate-200'
+        on ? 'bg-teal-700 text-white border-teal-700' : 'bg-white text-slate-600 border-slate-200'
       }`,
       text: f.label,
       onClick: () => {
