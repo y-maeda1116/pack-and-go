@@ -14,13 +14,18 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "lint": "eslint ."
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
+    "eslint": "^10.17.0",
+    "eslint-plugin-security": "^4.2.1",
     "fast-check": "^4.11.0",
+    "globals": "^17.15.0",
     "http-server": "^14.1.1",
     "tailwindcss": "^4.3.5",
     "typescript": "7.1.1-rc",
