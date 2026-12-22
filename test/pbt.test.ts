@@ -1,6 +1,6 @@
 // プロパティベーステスト（fast-check）。別途の検証で確かめた性質を、実装そのものに当てる。
 // 境界（hours の 1・12、割り算の 4 の倍数の前後、分担案の 6・7・12・13 件）は生成器に混ぜる。
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { ITEM_RULES } from '../src/data/itemRules';
 import { evaluateExpr } from '../src/logic/expr';
